@@ -19,5 +19,3 @@ for p in VISITEURS:
 
 for p in EMPLOYES:
     CODES[p[0]] = p[1]
-
-
