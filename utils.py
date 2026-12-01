@@ -17,7 +17,7 @@ def noter_au_journal(message):
 
 def remplacer_rapport(contenu):
     with open(chemin("rapport_final.txt"), "w", encoding="utf-8") as fichier:
-        ficher.write(contenu)
+        fichier.write(contenu)
 
 def trier(scores):
     L = []
