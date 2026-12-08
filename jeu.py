@@ -41,23 +41,3 @@ def _generer_partie():
     for objet in objets:
         vol_au_depart = vol_au_depart + objet["valeur_estimee"]
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-def _afficher_etat(detective, verite):
-    print(f"---Etât de l'enquête ")
-
