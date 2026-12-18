@@ -4,9 +4,12 @@ from personnages import EMPLOYES
 from utils import charger_fichier
 from utils import ecrire_json
 from utils import noter_au_journal
+from sauvegarde import verifier
+from sauvegarde import charger
+from sauvegarde import sauvegarder
+from sauvegarde import effacer
 
-def debuter_enquete(detective):
-    print(detective)
+
 
 def entrer():
     input("Appuyez sur Entrée pour continuer")
@@ -55,6 +58,24 @@ def _generer_partie():
     ecrire_json(verite, "verite_partie.json")
     return verite
 
+def _afficher_etat(detective, verite):
+   print(f"---Etat de l'enquête - Chapitre{detective['chapitre']}---")
+   print(f"Score du détective : {detective['score']}")
+
+   noms = []
+   for code in detective["suspects_identifies"]:
+      noms.append(CODES[code])
+   print(f"Suspects identifiés ({len(noms)}/{len(VISITEURS)}) : {', '.join(noms)}")
+
+   if verite["type_affaire"] == "faux_vol":
+     total_indices = 4
+   elif verite["type_affaire"] == "mise_en_scene":
+     total_indices = 8
+   else:
+      total_indices = 7
+   indices = detective["indices_trouves"]
+   print(f"Indices trouvés ({len(indices)}/{total_indices}) : {','.join(indices)}")
+
 def _chapitre1(detective, contexte, verite):
     print("==============================================================")
     print("CHAPITRE 1 — DÉCOUVERTE DU VOL")
@@ -77,5 +98,43 @@ def _chapitre1(detective, contexte, verite):
     noter_au_journal("Découverte du vol des quatre bijoux")
     entrer()
     detective["chapitre"] = 2
+
+
+def debuter_enquete(detective):
+ reprise = False
+
+ if verifier():
+    choix = input("Une enquête est en cours, souhaitez-vous la reprendre ? (Oui/Non):").strip().lower()
+ while choix != oui and choix != non:
+    print("Répondez par oui ou non.")
+    choix = input("Une enquête est en cours, souhaitez-vous la reprendre ?:").strip().lower()
+ if choix == oui:
+    detective, contexte, verite = charger()
+    print(f"Reprise de l'enquête du detective {detective['nom']}.")
+    _afficher_etat(detective, verite)
+    reprise = True
+
+ if not reprise():
+    verite = generer_partie()
+    contexte = {"interroges":[]}
+    if detective["chapitre"] == 1:
+       _chapitre1(detective, contexte, verite)
+       sauvegarder(detective, contexte, verite)
+    if detective["chapitre"] == 2:
+       _chapitre2(detective, contexte, verite)
+       sauvegarder(detective, contexte, verite)
+    if detective["chapitre"] == 3:
+       _chapitre3(detective, contexte, verite)
+       sauvegarder(detective, contexte, verite)
+    if detective["chapitre"] == 4:
+       _chapitre4(detective, contexte, verite)
+       sauvegarder(detective, contexte, verite)
+    if detective["chapitre"] == 5:
+       _chapitre5(detective, contexte, verite)
+       sauvegarder(detective, contexte, verite)
+
+    _chapitre6(detective, contexte, verite)
+    effacer()
+
 
 
