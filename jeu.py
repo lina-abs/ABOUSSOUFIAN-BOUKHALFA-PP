@@ -3,6 +3,7 @@ from personnages import VISITEURS
 from personnages import EMPLOYES
 from utils import charger_fichier
 from utils import ecrire_json
+from utils import noter_au_journal
 
 def debuter_enquete(detective):
     print(detective)
@@ -53,3 +54,28 @@ def _generer_partie():
 
     ecrire_json(verite, "verite_partie.json")
     return verite
+
+def _chapitre1(detective, contexte, verite):
+    print("==============================================================")
+    print("CHAPITRE 1 — DÉCOUVERTE DU VOL")
+    print("==============================================================", "\n")
+    print()
+
+    print("Paris, 8 h 05. Une nuit froide de mars vient de s'achever.", "\n", "Le téléphone sonne : le directeur du musée du Louvre est au bout du fil.", "\n")
+    print("« Détective", detective["nom"], "il faut venir immédiatement ! Cette nuit, la Galerie d'Apollon a été dérobée. Quatre pièces majeures ont disparu »", "\n")
+    print()
+
+    print("Liste des pièces disparues :")
+
+    objets = charger_fichier("objets_voles.json")
+    for objet in objets:
+        print("•", objet["id"], "-", objet["nom"], "-", "vitrine", objet["vitrine"], objet["emplacement"], "-", objet["valeur_estimee"], "€")
+
+    print("Valeur totale estimée :", verite["vol_au_depart"], "€")
+    print("Vous gagnez la Galerie d'Apollon : quatre vitrines vides, un sas d'alarme neutralisé, et un personnel sous le choc. L'enquête commence.", "\n")
+
+    noter_au_journal("Découverte du vol des quatre bijoux")
+    entrer()
+    detective["chapitre"] = 2
+
+
