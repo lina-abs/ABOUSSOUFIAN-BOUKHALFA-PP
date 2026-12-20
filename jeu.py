@@ -8,7 +8,7 @@ from sauvegarde import verifier
 from sauvegarde import charger
 from sauvegarde import sauvegarder
 from sauvegarde import effacer
-
+from personnages import CODES
 
 
 def entrer():
