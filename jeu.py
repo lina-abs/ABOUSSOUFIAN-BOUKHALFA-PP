@@ -9,6 +9,7 @@ from sauvegarde import charger
 from sauvegarde import sauvegarder
 from sauvegarde import effacer
 from personnages import CODES
+from indices import choisir_indices
 
 
 def entrer():
@@ -135,6 +136,9 @@ def debuter_enquete(detective):
 
     _chapitre6(detective, contexte, verite)
     effacer()
+
+def _relever_indice(detective, code, verite):
+    indices = choisir_indices(verite["type_affaire"])
 
 
 
