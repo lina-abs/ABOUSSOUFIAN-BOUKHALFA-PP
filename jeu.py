@@ -8,7 +8,8 @@ from sauvegarde import verifier
 from sauvegarde import charger
 from sauvegarde import sauvegarder
 from sauvegarde import effacer
-
+from mini_jeu import enigme_logique
+from indices import choisir_indices
 
 
 def entrer():
@@ -76,6 +77,9 @@ def _afficher_etat(detective, verite):
    indices = detective["indices_trouves"]
    print(f"Indices trouvés ({len(indices)}/{total_indices}) : {','.join(indices)}")
 
+
+
+
 def _chapitre1(detective, contexte, verite):
     print("==============================================================")
     print("CHAPITRE 1 — DÉCOUVERTE DU VOL")
@@ -98,6 +102,39 @@ def _chapitre1(detective, contexte, verite):
     noter_au_journal("Découverte du vol des quatre bijoux")
     entrer()
     detective["chapitre"] = 2
+
+
+
+def _chapitre2(detective, contexte, verite):
+    print("=" * 62)
+    print("CHAPITRE 2 - INSPECTION DE LA SCENE")
+    print("=" * 62)
+
+    print("La scène est bouclée, rubalises déployées. Vous examinez les vitrines :")
+    print("les serrures V12, V14, V16 et V18 présentent des micro-rayures récentes,")
+    print("et le système d'alarme a été neutralisé de 23 h 52 à 00 h 01.")
+    time.sleep(2)
+
+    _relever_indice(detective, "I01", verite)
+    print("[+ Indice I01 ajouté à votre dossier]")
+    print("Seule une personne connaissant le code de maintenance a pu agir ainsi.")
+    time.sleep(2)
+
+    print(
+        "Le directeur vous confie les accès : « Ouvrez la salle des caméras pour consulter les enregistrements de la nuit.  » ")
+
+    reussi = enigme_logique(detective)
+    if reussi == True:
+        print("La porte de la salle des caméras s'ouvre avec le code.")
+    else:
+        print("La porte cède. Vous accédez quand même aux enregistrements.")
+    print(
+        "La salle des caméras est ouverte. Les images sont copiées ; leur analyse demandera quelques heures (elle sera disponible au chapitre 4).")
+
+    noter_au_journal("Chapitre 2 : inspection de la scène, indice I01 relevé.")
+    detective["chapitre"] = 3
+    entrer()
+
 
 
 def debuter_enquete(detective):
@@ -136,5 +173,3 @@ def debuter_enquete(detective):
  if detective["chapitre"] == 6:
        _chapitre6(detective, contexte, verite)
        effacer()
-
-
