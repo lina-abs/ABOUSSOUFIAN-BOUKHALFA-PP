@@ -10,3 +10,13 @@ def _charger_enigme(identifiant):
     return {}
 
 
+def _normaliser(texte):
+    texte = texte.strip()
+    texte = texte.lower()
+
+    accents = "àâäéèêëîïôöùûüçÿ"
+    lettres = "aaaeeeeiioouuucy"
+
+    for i in range(len(accents)):
+        texte = texte.replace(accents[i], lettres[i])
+    return texte
