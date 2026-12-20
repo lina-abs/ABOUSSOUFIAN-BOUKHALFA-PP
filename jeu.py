@@ -78,6 +78,12 @@ def _afficher_etat(detective, verite):
    print(f"Indices trouvés ({len(indices)}/{total_indices}) : {','.join(indices)}")
 
 
+def _relever_indices(detective, code, verite):
+    disponibles = choisir_indices(verite["type_affaire"])
+    if code in disponibles and code not in detective["indices_trouves"]:
+       detective["indices_trouves"].append(code)
+
+
 
 
 def _chapitre1(detective, contexte, verite):
