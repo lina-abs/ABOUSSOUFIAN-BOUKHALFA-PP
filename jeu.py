@@ -140,5 +140,9 @@ def debuter_enquete(detective):
 def _relever_indice(detective, code, verite):
     indices = choisir_indices(verite["type_affaire"])
 
+    if code in indices and code not in detective["indices_trouves"]:
+        detective["indices_trouves"].append(code)
+
+
 
 
