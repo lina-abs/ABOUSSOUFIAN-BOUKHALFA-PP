@@ -10,6 +10,9 @@ from sauvegarde import sauvegarder
 from sauvegarde import effacer
 from personnages import CODES
 from indices import choisir_indices
+from enquete import interroger
+from mini_jeux import mots_cles
+
 
 
 def entrer():
@@ -142,6 +145,57 @@ def _relever_indice(detective, code, verite):
 
     if code in indices and code not in detective["indices_trouves"]:
         detective["indices_trouves"].append(code)
+
+def _chapitre3(detective, contexte, verite):
+    print("==============================================================")
+    print("CHAPITRE 3 — INTERROGATOIRES")
+    print("==============================================================")
+    print()
+
+    print("Sept visiteurs étaient présents au musée durant la nuit :")
+
+    for p in VISITEURS:
+        print(p[0], "-", p[1], "(", p[2], ")")
+
+    print()
+    print("Cinq employés étaient de service :")
+
+    for p in EMPLOYES:
+        print(p[0], "—", p[1], "(", p[2], ")")
+
+    print()
+    print("Interrogez les personnes une à une.")
+    print("Tapez un code, 'aide' pour rappeler la liste ou 'suite' pour continuer.")
+
+    code = ""
+
+    while code != "SUITE":
+        code = input("Code : ").strip().upper()
+        if code == "AIDE":
+            print("Visiteurs : V01 à V07. Employés : E01 à E05.")
+        elif code in CODES:
+            interroger(detective, code, verite, contexte)
+        elif code != "SUITE":
+            print("Code invalide. Veuillez réessayer")
+
+    print()
+    print("Avant de quitter le musée, un gardien vous remet le registre de nuit retrouvé sur une clé USB dans le bureau de la sécurité.")
+
+    _relever_indice(detective, "I03", verite)
+
+    if mots_cles(detective) == True:
+        _relever_indice(detective,"I04", verite)
+    else:
+        print("Le registre reste inexploitable.")
+    _relever_indice(detective, "I05", verite)
+
+    noter_au_journal("Chapitre 3 : interrogatoires terminés et registre examiné.")
+    entrer()
+    detective["chapitre"] = 4
+
+
+
+
 
 
 
