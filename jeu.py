@@ -105,7 +105,7 @@ def debuter_enquete(detective):
 
  if verifier():
     choix = input("Une enquête est en cours, souhaitez-vous la reprendre ? (Oui/Non):").strip().lower()
- while choix != oui and choix != non:
+ while choix != "oui" and choix != "non":
     print("Répondez par oui ou non.")
     choix = input("Une enquête est en cours, souhaitez-vous la reprendre ?:").strip().lower()
  if choix == oui:
@@ -114,27 +114,27 @@ def debuter_enquete(detective):
     _afficher_etat(detective, verite)
     reprise = True
 
- if not reprise():
-    verite = generer_partie()
+ if not reprise:
+    verite = _generer_partie()
     contexte = {"interroges":[]}
-    if detective["chapitre"] == 1:
+
+ if detective["chapitre"] == 1:
        _chapitre1(detective, contexte, verite)
        sauvegarder(detective, contexte, verite)
-    if detective["chapitre"] == 2:
+ if detective["chapitre"] == 2:
        _chapitre2(detective, contexte, verite)
        sauvegarder(detective, contexte, verite)
-    if detective["chapitre"] == 3:
+ if detective["chapitre"] == 3:
        _chapitre3(detective, contexte, verite)
        sauvegarder(detective, contexte, verite)
-    if detective["chapitre"] == 4:
+ if detective["chapitre"] == 4:
        _chapitre4(detective, contexte, verite)
        sauvegarder(detective, contexte, verite)
-    if detective["chapitre"] == 5:
+ if detective["chapitre"] == 5:
        _chapitre5(detective, contexte, verite)
        sauvegarder(detective, contexte, verite)
-
-    _chapitre6(detective, contexte, verite)
-    effacer()
-
+ if detective["chapitre"] == 6:
+       _chapitre6(detective, contexte, verite)
+       effacer()
 
 
